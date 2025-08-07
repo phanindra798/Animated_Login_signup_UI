@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Login & Signup UI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <div class="form-container" id="formContainer">
+        <!-- Login Form -->
+        <div class="login-form form-content">
+          <h2 class="form-title">Welcome Back</h2>
+          <form>
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder="Email Address" required />
+              <i class="fas fa-envelope form-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="Password" required />
+              <i class="fas fa-lock form-icon"></i>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="remember" />
+              <label for="remember">Remember me</label>
+            </div>
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+          </form>
+          <div class="toggle-link">
+            Don't have an account? <a onclick="showSignup()">Sign up here</a>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="signup-form form-content">
+          <h2 class="form-title">Create Account</h2>
+          <form>
+            <div class="form-group">
+              <input type="text" class="form-input" placeholder="Full Name" required />
+              <i class="fas fa-user form-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder="Email Address" required />
+              <i class="fas fa-envelope form-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="Password" required />
+              <i class="fas fa-lock form-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="Confirm Password" required />
+              <i class="fas fa-lock form-icon"></i>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms" required />
+              <label for="terms">I agree to the Terms & Conditions</label>
+            </div>
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-user-plus"></i> Sign Up
+            </button>
+          </form>
+          <div class="toggle-link">
+            Already have an account? <a onclick="showLogin()">Login here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById('formContainer').classList.add('show-signup');
+    }
+
+    function showLogin() {
+      document.getElementById('formContainer').classList.remove('show-signup');
+    }
+
+    document.querySelectorAll('.submit-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.add('loading');
+        setTimeout(() => {
+          this.classList.remove('loading');
+          alert('Form submitted successfully! (UI Demo)');
+        }, 2000);
+      });
+    });
+
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+      });
+      input.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+      });
+    });
+  </script>
+</body>
+</html>
